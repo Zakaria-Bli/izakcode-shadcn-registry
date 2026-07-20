@@ -1,5 +1,5 @@
 {
   "title": "Components",
   "icon": "Blocks",
-  "pages": ["generic-input"]
+  "pages": ["generic-input", "generic-textarea"]
 }
