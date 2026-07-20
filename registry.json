@@ -18,6 +18,22 @@
         }
       ],
       "categories": ["forms", "input"]
+    },
+    {
+      "name": "generic-textarea",
+      "type": "registry:ui",
+      "title": "Generic Textarea",
+      "description": "A reusable react-hook-form textarea field with label auto-generation, descriptions, errors, and optional-field annotations.",
+      "dependencies": ["react-hook-form"],
+      "registryDependencies": ["textarea", "field"],
+      "files": [
+        {
+          "path": "src/registry/new-york/ui/generic-textarea/generic-textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/generic-textarea.tsx"
+        }
+      ],
+      "categories": ["forms", "textarea"]
     }
   ]
 }
