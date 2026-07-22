@@ -1,13 +1,97 @@
 ---
-title: Hello World
-description: Your first document
+title: Getting Started
+description: Install and use iZakcode components in your project.
 ---
 
-Welcome to the docs! You can start writing documents in `/content/docs`.
+import { Blocks, Terminal } from "lucide-react"
 
-## What is Next?
+A curated [shadcn/ui](https://ui.shadcn.com) registry of form components built on **react-hook-form**. Each component is designed to drop into any project that already uses shadcn's tooling — same conventions, same patterns, zero lock-in.
+
+## Installation
+
+<Callout type="info">
+  You need **shadcn CLI v4+** and a project already initialised with `shadcn init`.
+</Callout>
+
+### Add the registry to your project
+
+Open your `components.json` and add the iZakcode registry under `registries`:
+
+```json title="components.json"
+{
+  "registries": {
+    "@izakcode": "https://shadcn.izakcode.com/r/{name}.json"
+  }
+}
+```
+
+### Install a component
+
+Once the registry is configured you can install any component with the shorthand prefix:
+
+```bash
+npx shadcn@latest add @izakcode/generic-input
+```
+
+Or use the full registry URL directly:
+
+```bash
+npx shadcn@latest add https://shadcn.izakcode.com/r/generic-input.json
+```
+
+Dependencies like `react-hook-form`, `lucide-react`, and any required shadcn primitives (`input`, `field`, etc.) are resolved automatically.
+
+---
+
+## Available Components
 
 <Cards>
-  <Card title="Learn more about Next.js" href="https://nextjs.org/docs" />
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card
+    icon={<Blocks />}
+    title="Generic Input"
+    description="A reusable react-hook-form input with labels, icons, errors, and password toggle."
+    href="/docs/components/generic-input"
+  />
+  <Card
+    icon={<Blocks />}
+    title="Generic Textarea"
+    description="A react-hook-form textarea with auto-labels, descriptions, and optional-field annotations."
+    href="/docs/components/generic-textarea"
+  />
+</Cards>
+
+---
+
+## Quick Example
+
+Here's what using a registry component looks like in practice:
+
+```tsx title="login-form.tsx"
+import { FormProvider, useForm } from "react-hook-form"
+import { GenericInput } from "@/components/ui/generic-input"
+import { Button } from "@/components/ui/button"
+
+export function LoginForm() {
+  const form = useForm({
+    defaultValues: { email: "", password: "" },
+  })
+
+  return (
+    <FormProvider {...form}>
+      <form onSubmit={form.handleSubmit(console.log)} className="space-y-4">
+        <GenericInput name="email" type="email" required />
+        <GenericInput name="password" type="password" required />
+        <Button type="submit">Sign in</Button>
+      </form>
+    </FormProvider>
+  )
+}
+```
+
+## Learn More
+
+<Cards>
+  <Card title="shadcn/ui Docs" href="https://ui.shadcn.com/docs" />
+  <Card title="react-hook-form Docs" href="https://react-hook-form.com" />
+  <Card title="Fumadocs" href="https://fumadocs.dev" />
 </Cards>
