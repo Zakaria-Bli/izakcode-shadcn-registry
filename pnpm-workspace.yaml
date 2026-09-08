@@ -1,0 +1,5 @@
+onlyBuiltDependencies:
+  - esbuild@0.28.0
+  - msw@2.14.3
+  - sharp@0.34.5
+  - unrs-resolver@1.11.1

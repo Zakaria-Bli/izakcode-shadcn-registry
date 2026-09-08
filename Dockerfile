@@ -6,6 +6,7 @@ ARG PNPM_VERSION=10.30.0
 # Base
 # ---------------------------
 FROM node:${NODE_VERSION}-alpine AS base
+ARG PNPM_VERSION
 WORKDIR /app
 
 # libc6-compat may be needed by native dependencies on Alpine.
@@ -22,9 +23,9 @@ ENV HUSKY=0
 # Install dependencies based on the lockfile and reuse the pnpm store cache.
 # Lifecycle scripts are skipped here because the full source tree is copied in
 # the builder stage.
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm fetch --store-dir /pnpm/store
+    pnpm fetch --frozen-lockfile --store-dir /pnpm/store
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --offline --ignore-scripts --store-dir /pnpm/store
 
