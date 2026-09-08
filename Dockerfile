@@ -24,7 +24,7 @@ ENV HUSKY=0
 # the builder stage.
 COPY package.json pnpm-lock.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
-    pnpm fetch --frozen-lockfile --store-dir /pnpm/store
+    pnpm fetch --store-dir /pnpm/store
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
     pnpm install --frozen-lockfile --offline --ignore-scripts --store-dir /pnpm/store
 
